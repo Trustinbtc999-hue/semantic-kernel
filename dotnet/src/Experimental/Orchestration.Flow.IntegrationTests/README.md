@@ -8,6 +8,17 @@
 3. **Azure Bing Web Search API**: go to [Bing Web Search API](https://www.microsoft.com/en-us/bing/apis/bing-web-search-api)
    and select `Try Now` to get started.
 
+## GitHub Actions
+
+The `dotnet-integration-tests` workflow requires these repository or organization settings to run this project:
+
+- Secret `AZUREOPENAI__ENDPOINT`: Azure OpenAI endpoint URL.
+- Secret `AZUREOPENAI__APIKEY`: Azure OpenAI API key.
+- Variable `AZUREOPENAI__DEPLOYMENTNAME`: Azure OpenAI deployment name.
+- Secret `BING__APIKEY`: Bing Web Search API key.
+
+Add the secrets under **Settings > Secrets and variables > Actions > Secrets** and the deployment name under **Variables**. If the required secrets are unavailable, the workflow receives empty values and this integration test fails when it initializes the Azure OpenAI client.
+
 ## Setup
 
 ### Option 1: Use Secret Manager
