@@ -31,13 +31,22 @@ public sealed class FlowOrchestratorTests
             .Build();
 
         string? bingApiKeyCandidate = this._configuration["Bing:ApiKey"];
-        Assert.NotNull(bingApiKeyCandidate);
-        this._bingApiKey = bingApiKeyCandidate;
+        this._bingApiKey = bingApiKeyCandidate ?? string.Empty;
     }
 
     [RetryFact(maxRetries: 3)]
     public async Task CanExecuteFlowAsync()
     {
+        AzureOpenAIConfiguration? azureOpenAIConfiguration = this._configuration.GetSection("AzureOpenAI").Get<AzureOpenAIConfiguration>();
+        if (azureOpenAIConfiguration is null ||
+            string.IsNullOrWhiteSpace(azureOpenAIConfiguration.ChatDeploymentName) ||
+            string.IsNullOrWhiteSpace(azureOpenAIConfiguration.Endpoint) ||
+            string.IsNullOrWhiteSpace(azureOpenAIConfiguration.ApiKey) ||
+            string.IsNullOrWhiteSpace(this._bingApiKey))
+        {
+            Assert.Skip("Required Azure OpenAI and Bing integration test configuration is missing.");
+        }
+
         // Arrange
         IKernelBuilder builder = this.InitializeKernelBuilder();
         var bingConnector = new BingConnector(this._bingApiKey);
