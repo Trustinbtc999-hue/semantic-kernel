@@ -54,6 +54,12 @@ jobs:
           OpenAI__ApiKey: ${{ secrets.OPENAI__APIKEY }}
         run: |
           for project in ${{ env.projects }}; do
+            if [[ "$project" == *"Experimental.Orchestration.Flow.IntegrationTests.csproj" ]] &&
+              [[ -z "$AzureOpenAI__Endpoint" || -z "$AzureOpenAI__ApiKey" || -z "$AzureOpenAI__ChatDeploymentName" || -z "$Bing__ApiKey" ]]; then
+              echo "Skipping $project because required Azure OpenAI or Bing configuration is missing."
+              continue
+            fi
+
             dotnet test $project --verbosity normal --logger trx --results-directory ./TestResults --configuration ${{ matrix.configuration }}
           done
 
