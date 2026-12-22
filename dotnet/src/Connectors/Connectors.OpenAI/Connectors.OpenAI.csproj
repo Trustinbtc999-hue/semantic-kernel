@@ -38,6 +38,7 @@
   <ItemGroup>
     <PackageReference Include="OpenAI" />
     <PackageReference Include="Microsoft.Extensions.AI.OpenAI" />
+    <PackageReference Include="System.Text.Json" />
   </ItemGroup>
 
 </Project>
